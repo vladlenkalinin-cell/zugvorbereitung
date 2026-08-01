@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zugvorbereitung Checkliste</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.2rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem;
+      --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
+      --color-bg: #f3f6f3;
+      --color-surface: #fbfcfb;
+      --color-surface-2: #eef3ef;
+      --color-surface-offset: #e5ebe6;
+      --color-border: rgba(32, 45, 36, 0.12);
+      --color-divider: rgba(32, 45, 36, 0.08);
+      --color-text: #1d2b21;
+      --color-text-muted: #5d6c62;
+      --color-text-faint: #8d9a90;
+      --color-primary: #79b928;
+      --color-primary-hover: #5f981b;
+      --color-primary-active: #4b7916;
+      --color-primary-soft: rgba(121, 185, 40, 0.14);
+      --color-accent-dark: #2f4635;
+      --color-card-shadow: 0 10px 30px rgba(27, 42, 31, 0.08);
+      --radius-sm: 0.5rem; --radius-md: 0.9rem; --radius-lg: 1.25rem; --radius-xl: 1.75rem; --radius-full: 9999px;
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --content: 1160px;
+    }
+    [data-theme="dark"] {
+      --color-bg: #101713;
+      --color-surface: #161f1a;
+      --color-surface-2: #1b2620;
+      --color-surface-offset: #223027;
+      --color-border: rgba(234, 241, 235, 0.1);
+      --color-divider: rgba(234, 241, 235, 0.08);
+      --color-text: #edf3ee;
+      --color-text-muted: #b8c4bb;
+      --color-text-faint: #7f8f84;
+      --color-primary: #8fd13a;
+      --color-primary-hover: #a6df58;
+      --color-primary-active: #72ad2c;
+      --color-primary-soft: rgba(143, 209, 58, 0.16);
+      --color-accent-dark: #dbe6dc;
+      --color-card-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      font-size: var(--text-base);
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at top left, rgba(121,185,40,0.12), transparent 30%),
+        linear-gradient(180deg, var(--color-surface-2), var(--color-bg) 22%, var(--color-bg));
+      color: var(--color-text);
+    }
+    img, svg { display: block; max-width: 100%; }
+    button, input { font: inherit; }
+    a { color: inherit; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: absolute; left: var(--space-4); top: -40px; background: var(--color-primary);
+      color: #fff; padding: var(--space-2) var(--space-4); border-radius: var(--radius-full); z-index: 1000;
+      transition: top var(--transition);
+    }
+    .skip-link:focus { top: var(--space-4); }
+    .shell { width: min(calc(100% - 2rem), var(--content)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+      border-bottom: 1px solid var(--color-divider);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+      min-height: 72px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: var(--space-3); font-weight: 800; letter-spacing: -0.03em;
+    }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--color-primary), #b3df76);
+      color: #10220d; box-shadow: var(--color-card-shadow);
+    }
+    .brand-text small { display: block; color: var(--color-text-muted); font-size: var(--text-xs); font-weight: 600; }
+    .toolbar { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+    .theme-toggle, .reset-button, .add-button {
+      min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-full); border: 1px solid var(--color-border);
+      background: var(--color-surface); color: var(--color-text); cursor: pointer; transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+    .add-button { background: var(--color-primary); color: #10220d; border-color: transparent; font-weight: 700; }
+    .theme-toggle:hover, .reset-button:hover, .add-button:hover { transform: translateY(-1px); }
+    main { padding: var(--space-8) 0 var(--space-16); }
+    .hero {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--space-8); align-items: stretch;
+      margin-bottom: var(--space-8);
+    }
+    .hero-panel, .image-panel, .card, .list-panel, .notes-panel {
+      background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+      border: 1px solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--color-card-shadow);
+    }
+    .hero-panel { padding: clamp(1.5rem, 2vw, 2.5rem); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-6); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: var(--space-2); width: fit-content; padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-full); background: var(--color-primary-soft); color: var(--color-accent-dark); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    h1 {
+      margin: 0; font-size: var(--text-2xl); line-height: 1.05; letter-spacing: -0.05em; max-width: 12ch;
+    }
+    .lead { margin: 0; color: var(--color-text-muted); max-width: 58ch; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-4); }
+    .stat {
+      padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface-2); border: 1px solid var(--color-divider);
+    }
+    .stat strong { display: block; font-size: var(--text-base); line-height: 1.1; }
+    .stat span { color: var(--color-text-muted); font-size: var(--text-xs); }
+    .image-panel { overflow: hidden; position: relative; min-height: 100%; }
+    .image-panel img { width: 100%; height: 100%; object-fit: cover; min-height: 340px; }
+    .image-badge {
+      position: absolute; left: var(--space-4); bottom: var(--space-4); background: rgba(16, 22, 18, 0.72); color: #eef3ee;
+      padding: 0.75rem 1rem; border-radius: var(--radius-lg); font-size: var(--text-sm); backdrop-filter: blur(12px);
+    }
+    .workspace { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--space-8); align-items: start; }
+    .list-panel, .notes-panel { padding: var(--space-6); }
+    .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); margin-bottom: var(--space-5); }
+    .panel-head h2, .panel-head h3 { margin: 0; font-size: var(--text-xl); letter-spacing: -0.03em; }
+    .panel-head p { margin: 0.35rem 0 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-4); margin-bottom: var(--space-5); }
+    .field label { display: block; font-size: var(--text-sm); font-weight: 700; margin-bottom: var(--space-2); }
+    .field input, .field textarea {
+      width: 100%; border: 1px solid var(--color-border); background: var(--color-surface-2); color: var(--color-text);
+      border-radius: var(--radius-md); padding: 0.9rem 1rem; outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--color-primary); box-shadow: 0 0 0 4px var(--color-primary-soft); }
+    .progress {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4);
+      padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface-2);
+    }
+    .progress-bar { flex: 1; height: 10px; border-radius: var(--radius-full); background: var(--color-surface-offset); overflow: hidden; }
+    .progress-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--color-primary), #b8e07f); transition: width 220ms ease; }
+    .checklist { display: grid; gap: var(--space-3); }
+    .category-block { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+    .category-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-1); }
+    .category-head h3 { margin: 0; font-size: var(--text-lg); letter-spacing: -0.03em; }
+    .category-items { display: grid; gap: var(--space-3); }
+    .item {
+      display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-4); align-items: center;
+      padding: 1rem 1rem 1rem 0.9rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border); background: var(--color-surface);
+      transition: border-color var(--transition), transform var(--transition), background var(--transition);
+    }
+    .item:hover { transform: translateY(-1px); }
+    .item.done { background: color-mix(in srgb, var(--color-primary-soft) 58%, var(--color-surface)); border-color: color-mix(in srgb, var(--color-primary) 26%, var(--color-border)); }
+    .item input[type="checkbox"] {
+      width: 24px; height: 24px; accent-color: var(--color-primary); cursor: pointer;
+    }
+    .item-title { font-weight: 700; }
+    .item-sub { color: var(--color-text-muted); font-size: var(--text-sm); }
+    .pill {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 0.75rem; border-radius: var(--radius-full);
+      background: var(--color-surface-2); color: var(--color-text-muted); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .notes-panel textarea { min-height: 180px; resize: vertical; }
+    .info-stack { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+    .info-card {
+      padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface-2); border: 1px solid var(--color-divider);
+    }
+    .info-card strong { display: block; margin-bottom: 0.35rem; }
+    .footer-note {
+      margin-top: var(--space-8); color: var(--color-text-muted); font-size: var(--text-sm); text-align: center;
+    }
+    @media (max-width: 920px) {
+      .hero, .workspace { grid-template-columns: 1fr; }
+      h1 { max-width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner, .panel-head, .progress, .meta-grid, .hero-stats { grid-template-columns: 1fr; display: grid; }
+      .toolbar { justify-content: stretch; }
+      .toolbar > * { width: 100%; }
+      .item { grid-template-columns: auto 1fr; }
+      .item .pill { grid-column: 2; width: fit-content; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Direkt zur Checkliste</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand" aria-label="Zugvorbereitung Checkliste">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 16V8.8C5 7.80589 5.80589 7 6.8 7H17.2C18.1941 7 19 7.80589 19 8.8V16M7.5 19H16.5M8 11H10M14 11H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 16L5.8 18.8M17 16L18.2 18.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          Zugvorbereitung
+          <small>Digitale Tages-Checkliste</small>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Darstellung wechseln">🌙 / ☀️</button>
+        <button class="reset-button" type="button" id="resetDay">Heute zurücksetzen</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt" class="shell">
+    <section class="hero" aria-label="Einführung">
+      <div class="hero-panel">
+        <div>
+          <span class="eyebrow">Schichtstart kompakt</span>
+          <h1>Alles Wichtige für die Zugvorbereitung auf einer Seite.</h1>
+          <p class="lead">Diese Checkliste speichert den Stand pro Person und pro Tag direkt im Browser. Jede Person trägt ihren Namen ein, hakt die Punkte ab und sieht beim erneuten Öffnen am selben Tag wieder ihren eigenen Stand.</p>
+        </div>
+        <div class="hero-stats" aria-label="Vorteile">
+          <div class="stat"><strong>Tagesbezogen</strong><span>Automatischer neuer Stand pro Datum</span></div>
+          <div class="stat"><strong>Personenbezogen</strong><span>Jeder Name hat seine eigene Liste</span></div>
+          <div class="stat"><strong>Mobil nutzbar</strong><span>Für Handy, Tablet und PC optimiert</span></div>
+        </div>
+      </div>
+      
+    
+      <aside class="image-panel" aria-label="FlixTrain Foto">
+        <img src="https://www.dutchnews.nl/wpcms/wp-content/uploads/2025/10/Future_of_FlixTrain_02-scaled-1.jpg" alt="Gruner FlixTrain am Bahnsteig" width="2560" height="1706" loading="lazy" />
+      </aside>
+    </section>
+
+    <section class="workspace" aria-label="Checkliste und Notizen">
+      <section class="list-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Checkliste</h2>
+            <p>Dein Name und das heutige Datum bilden zusammen deinen persönlichen Tagesstand.</p>
+          </div>
+                  </div>
+
+        <div class="meta-grid">
+          <div class="field">
+            <label for="userName">Name</label>
+            <input id="userName" type="text" placeholder="Zum Beispiel Vladlen" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="workDate">Datum</label>
+            <input id="workDate" type="date" />
+          </div>
+        </div>
+
+        <div class="progress" aria-label="Fortschritt">
+          <strong id="progressText">0 von 0 erledigt</strong>
+          <div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+        </div>
+
+        <div class="checklist" id="checklist"></div>
+      </section>
+
+      <aside class="notes-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Zusatznotizen</h3>
+            <p>Zum Beispiel Besonderheiten, Wagenreihung, Mängel oder Hinweise für die Übergabe.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Notizen für heute</label>
+          <textarea id="notes" placeholder="Hier kannst du zusätzliche Hinweise für deine heutige Vorbereitung notieren."></textarea>
+        </div>
+
+        <div class="info-stack">
+          <div class="info-card">
+            <strong>So funktioniert die Speicherung</strong>
+            Die Seite merkt sich Name, Datum, Häkchen und Notizen lokal im Browser. Andere Personen sehen ihre eigene Version, wenn sie ihren Namen eintragen.
+          </div>
+          <div class="info-card">
+            <strong>Wichtig</strong>
+            Diese Version speichert nur lokal auf dem jeweiligen Gerät. Wenn alle Nutzer dieselben Daten geräteübergreifend sehen sollen, braucht die Seite später einen kleinen Server oder eine Datenbank.
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <p class="footer-note">Erstellt als einfache einzelne Startseite für die tägliche Zugvorbereitung.</p>
+  </main>
+
+  <script>
+    const defaultItems = [
+      {
+        category: 'In der Abstellung bei der Zugvorbereitung',
+        items: [
+          { title: 'Fenster oder Heizungen prüfen', subtitle: 'Im Sommer Fenster öffnen, im Winter die Heizungen überprüfen.' },
+          { title: 'Schaltschränke kontrollieren', subtitle: 'Prüfen, ob alle Sicherungen eingelegt sind.' },
+          { title: 'Schaltschrank-Funktionen prüfen', subtitle: 'Kontrollieren, ob alle Sicherungen eingelegt sind, die Lüfter laufen und die Beleuchtung eingeschaltet ist.' },
+          { title: 'IS-Kabelverbindungen prüfen', subtitle: 'Kontrollieren, ob alle Verbindungen korrekt gesteckt sind.' },
+          { title: 'Notbremse und Notentriegelungen prüfen', subtitle: 'Verplombungen auf Vollständigkeit und Unversehrtheit kontrollieren.' },
+          { title: 'Feuerlöscher kontrollieren', subtitle: 'Vorhandensein prüfen und auf das Ablaufdatum achten.' },
+          { title: 'Notfallwasser zählen', subtitle: 'Bestand vollständig durchzählen.' },
+          { title: 'Absperrketten kontrollieren', subtitle: 'An den Gepäckplätzen auf Vollständigkeit und ordentlichen Zustand achten.' }
+        ]
+      },
+      {
+        category: 'Nach dem Gespräch mit dem TF',
+        items: [
+          { title: 'Handbremse lösen', subtitle: 'Nach Rücksprache mit dem TF die Handbremse lösen.' },
+          { title: 'EZVA trennen', subtitle: 'EZVA wie vorgesehen trennen.' },
+          { title: 'Zustand des Zuges prüfen', subtitle: 'Dabei Radsätze, Verbindungen der Zugsammelschiene und den Zustand der Kupplungen kontrollieren.' },
+          { title: 'Bremsprobe durchführen', subtitle: 'Vorgeschriebene Bremsprobe vollständig durchführen.' },
+          { title: 'Zugschluss einschalten', subtitle: 'Zugschluss ordnungsgemäß aktivieren.' },
+          { title: 'Startcheck in der OMS-App abschließen', subtitle: 'Den digitalen Startcheck vollständig beenden.' },
+          { title: 'Wagenpapiere vorbereiten', subtitle: 'Unterlagen für die nächste Zugfahrt vollständig vorbereiten.' }
+        ]
+      },
+      {
+        category: 'Nach der Abfahrt',
+        items: [
+          { title: 'Türen kontrollieren', subtitle: 'Prüfen, ob alle Türen ordnungsgemäß arbeiten.' },
+          { title: 'Schaltschränke und Spannungsversorgung prüfen', subtitle: 'Kontrollieren, ob die Spannungsversorgung in den Wagen vorhanden ist.' },
+          { title: 'Zugänglichkeit zu Feuerlöschern prüfen', subtitle: 'Sicherstellen, dass Feuerlöscher frei zugänglich sind und Gänge sowie Türen nicht blockiert werden.' },
+          { title: 'Gepäck kontrollieren', subtitle: 'Prüfen, ob das Gepäck ordnungsgemäß verstaut ist.' }
+        ]
+      },
+      {
+        category: 'Vor dem Losgehen',
+        items: [
+          { title: 'Vierkant mitnehmen', subtitle: 'Prüfen, ob der Vierkant dabei ist.' },
+          { title: 'Dienstabteilschlüssel mitnehmen', subtitle: 'Kontrollieren, ob der Dienstabteilschlüssel eingepackt ist.' },
+          { title: 'Lampe mitnehmen', subtitle: 'Prüfen, ob die Lampe dabei und einsatzbereit ist.' },
+          { title: 'Grüne Scheibe mitnehmen', subtitle: 'Kontrollieren, ob die grüne Scheibe dabei ist.' },
+          { title: 'Warnweste mitnehmen', subtitle: 'Sicherstellen, dass die Warnweste griffbereit ist.' },
+          { title: 'Zugführerbinde mitnehmen', subtitle: 'Prüfen, ob die Zugführerbinde mitgeführt wird.' },
+          { title: 'Mitarbeiterausweis mitnehmen', subtitle: 'Kontrollieren, ob der Mitarbeiterausweis dabei ist.' }
+        ]
+      }
+    ];
+
+    const checklistEl = document.getElementById('checklist');
+    const userNameEl = document.getElementById('userName');
+    const workDateEl = document.getElementById('workDate');
+    const notesEl = document.getElementById('notes');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+    const resetDayBtn = document.getElementById('resetDay');
+    const themeToggle = document.querySelector('[data-theme-toggle]');
+
+    const today = new Date().toISOString().slice(0, 10);
+    workDateEl.value = today;
+
+    const memoryStore = {};
+    let currentState = buildState();
+
+    function buildState() {
+      return {
+        items: defaultItems.map(group => ({
+          category: group.category,
+          items: group.items.map(item => ({ ...item, done: false }))
+        })),
+        notes: ''
+      };
+    }
+
+    function getStorageKey() {
+      const name = userNameEl.value.trim().toLowerCase() || 'gast';
+      const date = workDateEl.value || today;
+      return `zugcheck::${name}::${date}`;
+    }
+
+    function loadState() {
+      const key = getStorageKey();
+      currentState = memoryStore[key] ? structuredClone(memoryStore[key]) : buildState();
+      notesEl.value = currentState.notes || '';
+      renderChecklist();
+    }
+
+    function saveState() {
+      currentState.notes = notesEl.value;
+      memoryStore[getStorageKey()] = structuredClone(currentState);
+      renderProgress();
+    }
+
+    function renderChecklist() {
+      checklistEl.innerHTML = '';
+      currentState.items.forEach((group, groupIndex) => {
+        const section = document.createElement('section');
+        section.className = 'category-block';
+        section.innerHTML = `<div class="category-head"><h3>${group.category}</h3><span class="pill">${group.items.filter(item => item.done).length}/${group.items.length} erledigt</span></div>`;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'category-items';
+
+        group.items.forEach((item, itemIndex) => {
+          const row = document.createElement('label');
+          row.className = `item${item.done ? ' done' : ''}`;
+          row.innerHTML = `
+            <input type="checkbox" ${item.done ? 'checked' : ''} aria-label="${item.title}" />
+            <div>
+              <div class="item-title">${item.title}</div>
+              <div class="item-sub">${item.subtitle}</div>
+            </div>
+            <span class="pill">${item.done ? 'Erledigt' : 'Offen'}</span>
+          `;
+          row.querySelector('input').addEventListener('change', (event) => {
+            currentState.items[groupIndex].items[itemIndex].done = event.target.checked;
+            saveState();
+            renderChecklist();
+          });
+          wrapper.appendChild(row);
+        });
+
+        section.appendChild(wrapper);
+        checklistEl.appendChild(section);
+      });
+      renderProgress();
+    }
+
+    function renderProgress() {
+      const flattened = currentState.items.flatMap(group => group.items);
+      const done = flattened.filter(item => item.done).length;
+      const total = flattened.length;
+      const percent = total ? Math.round((done / total) * 100) : 0;
+      progressTextEl.textContent = `${done} von ${total} erledigt`;
+      progressFillEl.style.width = `${percent}%`;
+    }
+
+    resetDayBtn.addEventListener('click', () => {
+      const confirmed = window.confirm('Möchtest du die heutige Checkliste für diese Person wirklich zurücksetzen?');
+      if (!confirmed) return;
+      currentState = buildState();
+      notesEl.value = '';
+      saveState();
+      renderChecklist();
+    });
+
+    [userNameEl, workDateEl].forEach(input => {
+      input.addEventListener('input', loadState);
+      input.addEventListener('change', loadState);
+    });
+
+    notesEl.addEventListener('input', saveState);
+
+    (function initTheme(){
+      let mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', mode);
+      themeToggle.addEventListener('click', () => {
+        mode = mode === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', mode);
+      });
+    })();
+
+    loadState();
+  </script>
+</body>
+</html>
